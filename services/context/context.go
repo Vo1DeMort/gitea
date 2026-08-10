@@ -58,6 +58,7 @@ type Context struct {
 	IsSigned    bool
 	IsBasicAuth bool
 
+	// other people page, can be your own page
 	ContextUser *user_model.User // the user which is being visited, in most cases it differs from Doer
 
 	Repo    *Repository

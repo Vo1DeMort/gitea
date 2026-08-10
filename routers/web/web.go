@@ -573,6 +573,8 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 
 	// ***** START: User *****
 	// "user/login" doesn't need signOut, then logged-in users can still access this route for redirection purposes by "/user/login?redirec_to=..."
+	// MYNOTE: login endpoint
+	// m is basically chi router with sugars
 	m.Get("/user/login", auth.SignIn)
 	m.Group("/user", func() {
 		m.Post("/login", web.Bind(forms.SignInForm{}), auth.SignInPost)
@@ -609,7 +611,9 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 			m.Get("/assertion", auth.WebAuthnLoginAssertion)
 			m.Post("/assertion", auth.WebAuthnLoginAssertionPost)
 		})
-	}, reqSignOut)
+	},
+		// this is the middleware ?
+		reqSignOut)
 
 	m.Get("/-/ws", routing.MarkLongPolling(), gitea_websocket.Serve)
 

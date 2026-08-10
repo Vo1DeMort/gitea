@@ -277,6 +277,7 @@ func SignIn(ctx *context.Context) {
 	if performAutoLoginOAuth2(ctx, &data) {
 		return
 	}
+	// passed `signin.tmpl`
 	ctx.HTML(http.StatusOK, tplSignIn)
 }
 
